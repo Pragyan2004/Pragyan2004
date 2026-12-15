@@ -190,6 +190,8 @@ I'm happy to talk about, or work on:
 ## 📄 Research
 
 **Crop Selection using Machine Learning Techniques**, IET, 2025. Predicts suitable crops from climate and soil factors, reporting **99.5% accuracy**.
+
+**Enhancing Anomaly Detection Systems in IoT**, IET conference publication.
 <!-- TODO: add the paper link or DOI here, e.g. [Read the paper](https://doi.org/...) -->
 
 ---
