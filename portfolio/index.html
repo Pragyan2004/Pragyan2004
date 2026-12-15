@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragyan Kumar portfolio</title>
+<meta name="claude:search" content="Personal portfolio of an AI engineer: a bold, colourful one-page site with a hero, GitHub stats, project cards with filters, work experience timeline, skills, favourite quotes and contact links. Covers agentic AI, GenAI apps, computer vision and MLOps. Resembles a developer portfolio or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: bold flat colour blocks, thick ink outlines, hard offset shadows; one hero moment (the training-run card). */
+:root{
+  --ink:#15123B; --paper:#FBFAFF; --blue:#3345FF; --pink:#FF3D81; --yellow:#FFD23F; --mint:#19D3A2; --orange:#FF7A2F; --lilac:#E9E6FF;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px; --bw:3px; --shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+section{padding:84px 0}
+h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--bw) solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem var(--display);text-decoration:none}
+.brand i{display:grid;place-items:center;width:36px;height:36px;background:var(--pink);color:#fff;border:var(--bw) solid var(--ink);border-radius:10px;font-style:normal;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+.nav nav{min-width:0}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;min-width:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap}
+.nav ul a:hover{background:var(--yellow)}
+@media (max-width:640px){.brand span{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>PK</i><span>Pragyan Kumar</span></a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#work">Work</a></li><li><a href="#stats">Stats</a></li><li><a href="#activity">Activity</a></li><li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#play">Play</a></li><li><a href="#quotes">Quotes</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--yellow);z-index:0}
+.hero::after{content:"";position:absolute;left:-90px;bottom:-110px;width:260px;height:260px;border-radius:50%;background:var(--mint);z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.6vw,5.2rem);margin:14px 0 20px}
+.hero h1 mark{background:none;color:inherit;padding:0 .12em;border-radius:.18em;display:inline-block;transform:rotate(-1.5deg)}
+.hero h1 .m1{background:var(--pink);color:#fff}
+.hero h1 .m2{background:var(--blue);color:#fff;transform:rotate(1.2deg)}
+.hero .lede{font-size:1.2rem;max-width:34em}
+.roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.roles li{padding:6px 12px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:.9rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 22px;border:var(--bw) solid var(--ink);border-radius:12px;font:800 1rem var(--display);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer;background:#fff;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--pink);color:#fff}
+.btn.blu{background:var(--blue);color:#fff}
+.run{background:var(--ink);color:#fff;border:var(--bw) solid var(--ink);border-radius:20px;padding:20px;box-shadow:10px 10px 0 var(--blue)}
+.run header{display:flex;justify-content:space-between;align-items:center;font:500 .78rem var(--mono);color:#C9C6F2;gap:10px}
+.run header b{color:var(--mint);font-weight:500}
+.run svg{display:block;width:100%;height:auto;margin:14px 0 8px}
+.run .path{fill:none;stroke:var(--yellow);stroke-width:4;stroke-linecap:round}
+.run .gl{stroke:#34306A;stroke-width:1}
+.run .dot{position:absolute;left:0;top:0}
+.curve{position:relative}
+.curve i{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,61,129,.35);offset-path:path("M10 30 C 40 40, 50 120, 80 110 S 130 150, 160 150 S 200 185, 240 180 S 300 205, 330 203 S 370 212, 390 210");offset-rotate:0deg;animation:ride 6s ease-in-out infinite alternate}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.run ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:10px 0 0;padding:0}
+.run li{background:#221F55;border-radius:10px;padding:8px 10px;font:500 .72rem var(--mono);color:#C9C6F2}
+.run li b{display:block;font:800 1.2rem var(--display);color:#fff;letter-spacing:-.01em}
+.run small{display:block;margin-top:12px;font:500 .7rem var(--mono);color:#8D89C9}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero::before{width:300px;height:300px}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">AI engineer · India</p>
+      <h1>I turn research <mark class="m1">notebooks</mark> into AI <mark class="m2">products</mark>.</h1>
+      <p class="lede">I build agentic systems, computer vision models and LLM apps, from the first dataset to a live demo. I care about prompts that hold up, pipelines that repeat, and tools people can open in a browser.</p>
+      <ul class="roles"><li>Agentic AI</li><li>Prompt engineering</li><li>Computer vision</li><li>GenAI apps</li><li>MLOps</li></ul>
+      <div class="cta">
+        <a class="btn pri" href="#work">See my work</a>
+        <a class="btn blu" href="https://github.com/Pragyan2004" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <aside class="run" aria-label="Illustrative training curve">
+      <header><span>run: notebook → production</span><b>● converged</b></header>
+      <div class="curve">
+        <svg viewBox="0 0 400 240" role="img" aria-label="A loss curve that falls and flattens out">
+          <g class="gl"><line x1="10" y1="60" x2="390" y2="60"/><line x1="10" y1="120" x2="390" y2="120"/><line x1="10" y1="180" x2="390" y2="180"/><line x1="10" y1="230" x2="390" y2="230"/></g>
+          <path class="path" d="M10 30 C 40 40, 50 120, 80 110 S 130 150, 160 150 S 200 185, 240 180 S 300 205, 330 203 S 370 212, 390 210"/>
+        </svg>
+        <i></i>
+      </div>
+      <ul><li>focus<b>Agents</b></li><li>vision<b>CNNs</b></li><li>ship<b>Flask</b></li></ul>
+      <small>Decorative curve, not real training data.</small>
+    </aside>
+  </div>
+</section>
+
+<style>
+.stats{background:var(--blue);color:#fff;border-block:var(--bw) solid var(--ink);padding:64px 0}
+.stats h2{color:#fff}
+.stats .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.stats .head p{max-width:30em;color:#DCE0FF}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:#fff;color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.tile .n{font:800 clamp(2.6rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile h3{font-size:1.1rem;margin:10px 0 4px}
+.tile p{font-size:.92rem;color:#4A4780}
+.tile.t0{background:var(--yellow)}.tile.t1{background:var(--mint)}.tile.t2{background:#fff}.tile.t3{background:var(--pink);color:#fff}.tile.t3 p{color:#FFE3EE}.tile.t4{background:var(--orange)}.tile.t4 p{color:var(--ink)}.tile.t5{background:var(--lilac)}
+.tile.t0 p,.tile.t1 p{color:var(--ink)}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+</style>
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">By the numbers</p><h2>Shipped, published, still building.</h2></div>
+      <p>Counts come from my GitHub profile and CV, checked in December 2026. The accuracy figure is the one reported in my paper.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile t0"><div class="n"><span class="num" data-to="65">65</span></div><h3>Public repositories</h3><p>On GitHub since 2023, from Flutter apps to agent systems.</p></div>
+      <div class="tile t1"><div class="n"><span class="num" data-to="7">7</span>+</div><h3>Live demos</h3><p>Apps you can open and try, hosted on Render.</p></div>
+      <div class="tile t2"><div class="n"><span class="num" data-to="22">22</span></div><h3>Indian languages</h3><p>Covered by LIPI AI, my spelling and syntax correction engine.</p></div>
+      <div class="tile t3"><div class="n"><span class="num" data-to="99.5" data-dec="1">99.5</span>%</div><h3>Crop prediction accuracy</h3><p>Reported in my IET 2025 paper on crop selection.</p></div>
+      <div class="tile t4"><div class="n"><span class="num" data-to="6">6</span></div><h3>Roles since Nov 2024</h3><p>Data analysis, ML internships and an AI engineer role.</p></div>
+      <div class="tile t5"><div class="n"><span class="num" data-to="1">1</span></div><h3>Published paper</h3><p>Crop Selection using Machine Learning Techniques, IET.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.f{font:700 .95rem var(--body);padding:9px 16px;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.f b{font:500 .78rem var(--mono);background:var(--ink);color:#fff;border-radius:999px;padding:1px 8px}
+.f:hover{background:var(--yellow)}
+.f.on{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pink)}
+.f.on b{background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{--c:var(--blue);display:flex;flex-direction:column;gap:10px;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative;transition:transform .14s,box-shadow .14s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--c);border-radius:11px 11px 0 0;border-bottom:var(--bw) solid var(--ink)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.c-blue{--c:var(--blue)}.c-pink{--c:var(--pink)}.c-mint{--c:var(--mint)}.c-orange{--c:var(--orange)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--c);border:2px solid var(--ink);color:var(--ink)}
+.c-blue .tag,.c-pink .tag{color:#fff}
+.new{font:800 .72rem var(--display);background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:2px 9px}
+.card h3{font-size:1.45rem}
+.card .sub{font-weight:700;color:#4A4780;font-size:.95rem}
+.card p{font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
+.chips li{font:500 .72rem var(--mono);padding:3px 8px;border-radius:6px;background:var(--lilac)}
+.links{display:flex;gap:10px;margin-top:auto;padding-top:10px}
+.lnk{font:800 .9rem var(--display);text-decoration:none;padding:7px 14px;border:var(--bw) solid var(--ink);border-radius:10px;background:#fff}
+.lnk:hover{background:var(--yellow)}
+.lnk.live{background:var(--ink);color:#fff}
+.lnk.live:hover{background:var(--pink);color:#fff}
+.card[hidden]{display:none}
+.more{margin-top:34px;padding:22px;border:var(--bw) dashed var(--ink);border-radius:var(--r);background:var(--lilac)}
+.more h3{font-size:1.2rem;margin-bottom:12px}
+.more div{display:flex;flex-wrap:wrap;gap:8px}
+.more a{padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.more a:hover{background:var(--mint)}
+.more .btn{margin-top:18px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Projects</p><h2>Things I built and put online.</h2></div>
+      <p style="max-width:28em">Filter by the kind of problem. Every card links to the code, and the dark button opens a live demo where one exists.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects"><button class="f on" data-f="all" type="button">All <b>14</b></button><button class="f f-blue" data-f="agentic" type="button">Agentic AI <b>3</b></button><button class="f f-pink" data-f="genai" type="button">GenAI apps <b>6</b></button><button class="f f-mint" data-f="vision" type="button">Computer vision <b>2</b></button><button class="f f-orange" data-f="data" type="button">Data and MLOps <b>3</b></button></div>
+    <div class="grid" id="grid">
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span><span class="new">Newest</span></div><h3>Hisaab</h3><p class="sub">WhatsApp expense tracker</p><p>Send a message like &quot;500 food lunch&quot; and it logs the expense against your budget. Replies in English, Hindi or Hinglish, with AI reports, voice notes and receipt photos.</p><ul class="chips"><li>Flask</li><li>Twilio</li><li>Gemini</li><li>pandas</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/whatsapp-ai-expense-tracker" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-blue" data-cat="agentic"><div class="card-top"><span class="tag">Agentic AI</span></div><h3>TravelAI</h3><p class="sub">Multi-agent travel planner</p><p>LangGraph and MCP agents solve itinerary constraints such as weather and budget, with a human approval step before anything is final.</p><ul class="chips"><li>LangGraph</li><li>MCP</li><li>Python</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/TravelAI-Advanced-Multi-Agent-Travel-Constraint-Solver" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-blue" data-cat="agentic"><div class="card-top"><span class="tag">Agentic AI</span></div><h3>Market Research Crew</h3><p class="sub">Agentic research reports</p><p>CrewAI and Gemini agents turn a product idea into a market research report.</p><ul class="chips"><li>CrewAI</li><li>Gemini</li><li>Flask</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/Automated-Market-Research-Crew" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-blue" data-cat="agentic"><div class="card-top"><span class="tag">Agentic AI</span></div><h3>Healing Horizons</h3><p class="sub">Multi-agent wellbeing app</p><p>An AI-powered recovery app with several agents, mood tracking and journaling.</p><ul class="chips"><li>Groq</li><li>Prompt engineering</li><li>Python</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/-Healing_Horizons" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://healing-horizons.onrender.com" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span></div><h3>LIPI AI</h3><p class="sub">Indian-language correction engine</p><p>Neural syntax and spelling correction for 22 Indian languages.</p><ul class="chips"><li>Python</li><li>NLP</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/LIPI_AI" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://lipi-ai.onrender.com/" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span></div><h3>NutriNavigator</h3><p class="sub">AI nutrition and fitness planner</p><p>Personalised diet and workout plans from a 9-parameter form, powered by Llama 3 70B on Groq.</p><ul class="chips"><li>Flask</li><li>Groq</li><li>Llama 3</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/NutriNavigator" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://nutrinavigator-s0yc.onrender.com" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span></div><h3>CogniStream AI</h3><p class="sub">Personalised learning roadmaps</p><p>An education platform that uses Llama 3.3 on Groq to build a learning roadmap for each learner.</p><ul class="chips"><li>Groq</li><li>Llama 3.3</li><li>Python</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/CogniStream_AI" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://cognistream-ai.onrender.com/" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span></div><h3>Polyglot AI</h3><p class="sub">Problem image to working code</p><p>Converts an image of a coding problem into an executable solution in several programming languages.</p><ul class="chips"><li>Flask</li><li>Groq</li><li>Llama</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/Polyglot_AI" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://polyglot-ai.onrender.com/" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-pink" data-cat="genai"><div class="card-top"><span class="tag">GenAI apps</span></div><h3>AI Travel Itinerary Planner</h3><p class="sub">Itineraries with costs and hidden spots</p><p>Builds trip plans with cost estimates, food picks and lesser-known places.</p><ul class="chips"><li>Flask</li><li>LangChain</li><li>Groq</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/AI-Powered-Travel-Itinerary-Planner" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://travelplanner-1zdi.onrender.com" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card c-mint" data-cat="vision"><div class="card-top"><span class="tag">Computer vision</span></div><h3>WildlifeID</h3><p class="sub">Footprint-based species ID</p><p>A computer vision platform that identifies animal species from footprint patterns.</p><ul class="chips"><li>TensorFlow</li><li>Keras</li><li>OpenCV</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/WildlifeID" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-mint" data-cat="vision"><div class="card-top"><span class="tag">Computer vision</span></div><h3>Smart Parking Detection</h3><p class="sub">Real-time space detection</p><p>A VGG16 CNN served through Flask to detect free parking spaces.</p><ul class="chips"><li>TensorFlow</li><li>OpenCV</li><li>Flask</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/Parking-Space-Detection-with-AI-and-Flask" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-orange" data-cat="data"><div class="card-top"><span class="tag">Data and MLOps</span></div><h3>MLOps Pipeline</h3><p class="sub">Versioned ML experiments</p><p>An ML pipeline with DVC experiments and data versioning, next to MLflow tracking and a CI repo with Pytest on GitHub Actions.</p><ul class="chips"><li>DVC</li><li>MLflow</li><li>GitHub Actions</li><li>Pytest</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/MLOPS-Pipline" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-orange" data-cat="data"><div class="card-top"><span class="tag">Data and MLOps</span></div><h3>Power BI Projects</h3><p class="sub">Dashboards and SQL</p><p>Business dashboards built with Power BI, Excel and SQL.</p><ul class="chips"><li>Power BI</li><li>SQL</li><li>Excel</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/Power-Bi-Projects" target="_blank" rel="noopener">Code</a></div></article>
+<article class="card c-orange" data-cat="data"><div class="card-top"><span class="tag">Data and MLOps</span></div><h3>PhoneTracker</h3><p class="sub">Number lookup with maps</p><p>A Python web app for phone number geolocation and carrier lookup, with map visualisations.</p><ul class="chips"><li>Python</li><li>Maps</li></ul><div class="links"><a class="lnk" href="https://github.com/Pragyan2004/PhoneTracker-Model-2026-v.4.0" target="_blank" rel="noopener">Code</a><a class="lnk live" href="https://phonetracker-1ub6.onrender.com" target="_blank" rel="noopener">Live demo</a></div></article>
+    </div>
+    <div class="more">
+      <h3>More in healthcare, agriculture and data</h3>
+      <div><a href="https://github.com/Pragyan2004/PneumoScan-AI---Pneumonia-Detection-System-" target="_blank" rel="noopener">PneumoScan AI</a><a href="https://github.com/Pragyan2004/Potato-Disease-Classifier" target="_blank" rel="noopener">Potato Disease Classifier</a><a href="https://github.com/Pragyan2004/CropAdvise" target="_blank" rel="noopener">CropAdvise</a><a href="https://github.com/Pragyan2004/Maleria-AI" target="_blank" rel="noopener">Maleria AI</a><a href="https://github.com/Pragyan2004/FraudShield-AI---Credit-Card-Fraud-Detection-System" target="_blank" rel="noopener">FraudShield AI</a><a href="https://github.com/Pragyan2004/ChurnPredict-Pro---AI-Powered-Customer-Churn-Prediction" target="_blank" rel="noopener">ChurnPredict Pro</a><a href="https://github.com/Pragyan2004/AI-Data-Analyst-Chatbot" target="_blank" rel="noopener">AI Data Analyst Chatbot</a><a href="https://github.com/Pragyan2004/Blood-Group-Detection-Using-Fingerprint" target="_blank" rel="noopener">Blood Group Detection</a><a href="https://github.com/Pragyan2004/Netflix-Data-Analysis-with-SQL" target="_blank" rel="noopener">Netflix Data Analysis with SQL</a></div>
+      <a class="btn blu" href="https://github.com/Pragyan2004?tab=repositories" target="_blank" rel="noopener">All 65 repositories</a>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.act{background:var(--paper)}
+.act .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:30px;align-items:start}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.feed li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:#fff;border:var(--bw) solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.feed time{font:500 .78rem var(--mono);background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:4px 6px;text-align:center}
+.feed b{font:800 1.05rem var(--display)}
+.feed span{display:block;font-size:.88rem;color:#4A4780}
+.feed a{font:800 .85rem var(--display);text-decoration:none;padding:6px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.feed a:hover{background:var(--mint)}
+.act .src{font:500 .78rem var(--mono);margin-top:16px;color:#4A4780;max-width:44em}
+.chart{background:var(--ink);color:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:8px 8px 0 var(--pink)}
+.chart h3{font-size:1.2rem;margin-bottom:4px}
+.chart p{font-size:.88rem;color:#C9C6F2;margin-bottom:16px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:200px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.bar i{display:block;width:100%;border:2px solid #fff;border-radius:8px 8px 0 0;background:var(--c)}
+.bar b{font:800 1.1rem var(--display)}
+.bar span{font:500 .78rem var(--mono);color:#C9C6F2}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips2 span{font:500 .75rem var(--mono);padding:4px 10px;border-radius:999px;background:#221F55;color:#fff}
+@media (max-width:900px){.act .cols{grid-template-columns:1fr}}
+@media (max-width:520px){.feed li{grid-template-columns:1fr;gap:8px}.feed time{justify-self:start}}
+</style>
+<section class="act" id="activity">
+  <div class="wrap">
+    <p class="eyebrow">GitHub activity</p>
+    <h2>What I pushed lately.</h2>
+    <div class="cols">
+      <div>
+        <ul class="feed" id="feed">
+          <li><time>Dec 12, 2026</time><div><b>whatsapp-ai-expense-tracker</b><span>Hisaab, the WhatsApp expense tracker</span></div><a href="https://github.com/Pragyan2004/whatsapp-ai-expense-tracker" target="_blank" rel="noopener">Open</a></li>
+          <li><time>Nov 26, 2026</time><div><b>Pragyan2004</b><span>Profile README redesign</span></div><a href="https://github.com/Pragyan2004/Pragyan2004" target="_blank" rel="noopener">Open</a></li>
+          <li><time>Jul 26, 2026</time><div><b>TravelAI</b><span>Multi-agent travel constraint solver</span></div><a href="https://github.com/Pragyan2004/TravelAI-Advanced-Multi-Agent-Travel-Constraint-Solver" target="_blank" rel="noopener">Open</a></li>
+          <li><time>Jul 5, 2026</time><div><b>FIFA-AI-Predictor</b><span>World Cup 2026 analytics and match simulation</span></div><a href="https://github.com/Pragyan2004/FIFA-AI-Predictor" target="_blank" rel="noopener">Open</a></li>
+          <li><time>Jun 28, 2026</time><div><b>Automated-Market-Research-Crew</b><span>CrewAI and Gemini research reports</span></div><a href="https://github.com/Pragyan2004/Automated-Market-Research-Crew" target="_blank" rel="noopener">Open</a></li>
+          <li><time>Jun 20, 2026</time><div><b>Power-Bi-Projects</b><span>Dashboards with Power BI and SQL</span></div><a href="https://github.com/Pragyan2004/Power-Bi-Projects" target="_blank" rel="noopener">Open</a></li>
+        </ul>
+        <p class="src" id="feedsrc">Snapshot of last-push dates from my GitHub profile, December 2026. When this page is hosted, it tries to load live pushes instead.</p>
+      </div>
+      <div class="chart">
+        <h3>Repositories by year of last update</h3>
+        <p>65 public repos in total. Older Flutter apps sit in 2024, the AI work in 2025 and 2026.</p>
+        <div class="bars" role="img" aria-label="Repositories by year of last update: 2023 one, 2024 sixteen, 2025 twenty-three, 2026 twenty-five">
+          <div class="bar" style="--c:var(--orange)"><b>1</b><i style="height:4%"></i><span>2023</span></div>
+          <div class="bar" style="--c:var(--yellow)"><b>16</b><i style="height:64%"></i><span>2024</span></div>
+          <div class="bar" style="--c:var(--mint)"><b>23</b><i style="height:92%"></i><span>2025</span></div>
+          <div class="bar" style="--c:var(--pink)"><b>25</b><i style="height:100%"></i><span>2026</span></div>
+        </div>
+        <div class="chips2"><span>Account since Feb 2023</span><span>65 public repos</span><span>7+ live demos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--lilac);border-block:var(--bw) solid var(--ink)}
+.exp .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;margin-top:34px;align-items:start}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.job{display:grid;grid-template-columns:150px 1fr;gap:18px;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px 18px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.job::before{content:"";position:absolute;left:-3px;top:-3px;bottom:-3px;width:12px;border:var(--bw) solid var(--ink);border-radius:var(--r) 0 0 var(--r);background:var(--c)}
+.j-blue{--c:var(--blue)}.j-pink{--c:var(--pink)}.j-mint{--c:var(--mint)}.j-orange{--c:var(--orange)}.j-yellow{--c:var(--yellow)}
+.when{font:500 .85rem var(--mono);display:flex;flex-direction:column;gap:2px;padding-left:10px}
+.when .to{color:#4A4780}
+.when .to::before{content:"to ";opacity:.7}
+.what h3{font-size:1.25rem}
+.co{font-weight:700;margin-top:2px}
+.kind{display:inline-block;margin-top:8px;font:500 .72rem var(--mono);padding:2px 9px;border-radius:999px;border:2px solid var(--ink);background:var(--yellow)}
+.side{display:flex;flex-direction:column;gap:18px}
+.panel{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:5px 5px 0 var(--ink)}
+.panel h3{font-size:1.3rem;margin:8px 0}
+.panel.paper{background:var(--yellow)}
+.panel.edu{background:var(--mint)}
+@media (max-width:900px){.exp .cols{grid-template-columns:1fr}}
+@media (max-width:520px){.job{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="exp" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>From data analyst intern to AI engineer.</h2>
+    <div class="cols">
+      <ol class="jobs" style="list-style:none">
+<li class="job j-blue"><div class="when"><span>Mar 2026</span><span class="to">Present</span></div><div class="what"><h3>AI Engineer</h3><p class="co">Kombee Technologies</p><span class="kind">Full-time</span></div></li>
+<li class="job j-pink"><div class="when"><span>Jan 2026</span><span class="to">Mar 2026</span></div><div class="what"><h3>Data Analysis</h3><p class="co">Arth Technologies and Consultancy</p><span class="kind">Analyst</span></div></li>
+<li class="job j-mint"><div class="when"><span>Sep 2025</span><span class="to">Feb 2026</span></div><div class="what"><h3>AI/ML Intern</h3><p class="co">InLightx Global</p><span class="kind">Internship</span></div></li>
+<li class="job j-orange"><div class="when"><span>Mar 2025</span><span class="to">May 2025</span></div><div class="what"><h3>ML and Data Science Intern</h3><p class="co">Feynn Labs</p><span class="kind">Internship</span></div></li>
+<li class="job j-yellow"><div class="when"><span>Dec 2024</span><span class="to">Mar 2025</span></div><div class="what"><h3>ML Intern</h3><p class="co">CodeAlpha</p><span class="kind">Internship</span></div></li>
+<li class="job j-blue"><div class="when"><span>Nov 2024</span><span class="to">Dec 2024</span></div><div class="what"><h3>Data Analyst Intern</h3><p class="co">LearnTricks</p><span class="kind">Internship</span></div></li>
+      </ol>
+      <div class="side">
+        <div class="panel paper"><p class="eyebrow">Research</p><h3>Crop Selection using Machine Learning Techniques</h3><p>Published in IET, 2025. Predicts suitable crops from climate and soil factors and reports 99.5% accuracy.</p></div>
+        <div class="panel edu"><p class="eyebrow">Education</p><h3>B.Tech, Computer Science</h3><p>CSE student building ML, AI and full-stack projects alongside work.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
+.sk{--c:var(--blue);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.sk-blue{--c:var(--blue)}.sk-pink{--c:var(--pink)}.sk-mint{--c:var(--mint)}.sk-orange{--c:var(--orange)}.sk-yellow{--c:var(--yellow)}
+.sk h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sk h3::before{content:"";width:18px;height:18px;border-radius:5px;background:var(--c);border:2px solid var(--ink)}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sk li{padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--c);font-weight:700;font-size:.9rem}
+.sk-blue li,.sk-pink li{color:#fff}
+.sk:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){.skills .rows{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2>The toolbox.</h2>
+    <div class="rows">
+<div class="sk sk-blue"><h3>Machine learning and vision</h3><ul><li>Python</li><li>TensorFlow</li><li>Keras</li><li>PyTorch</li><li>scikit-learn</li><li>OpenCV</li><li>NumPy</li><li>pandas</li><li>Jupyter</li></ul></div>
+<div class="sk sk-pink"><h3>GenAI and agentic AI</h3><ul><li>Agentic AI</li><li>Prompt engineering</li><li>Google ADK</li><li>CrewAI</li><li>LangChain</li><li>LangGraph</li><li>MCP</li><li>Gemini</li><li>Groq</li><li>Llama 3</li><li>Langfuse</li></ul></div>
+<div class="sk sk-mint"><h3>MLOps and DevOps</h3><ul><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>MLflow</li><li>DVC</li><li>Pytest</li><li>Streamlit</li><li>Render</li></ul></div>
+<div class="sk sk-orange"><h3>Data, SQL and BI</h3><ul><li>SQL</li><li>PostgreSQL</li><li>Power BI</li><li>Tableau</li><li>Excel</li></ul></div>
+<div class="sk sk-yellow"><h3>Backend, web and mobile</h3><ul><li>Flask</li><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS</li><li>Flutter</li><li>Dart</li></ul></div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.play{background:var(--mint);border-block:var(--bw) solid var(--ink)}
+.play .cols{display:grid;grid-template-columns:1fr 1.5fr;gap:34px;margin-top:30px;align-items:center}
+.play p.how{font-size:1.05rem;max-width:26em;margin:14px 0 20px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.hud span{font:500 .9rem var(--mono);background:#fff;border:var(--bw) solid var(--ink);border-radius:10px;padding:6px 12px}
+.hud b{font-family:var(--display);font-size:1.1rem}
+.screen{border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;background:var(--ink);line-height:0}
+#game{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
+#game:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:.92rem}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;margin-right:6px;vertical-align:-2px}
+@media (max-width:900px){.play .cols{grid-template-columns:1fr}}
+</style>
+<section class="play" id="play">
+  <div class="wrap">
+    <p class="eyebrow">Take a break</p>
+    <h2>Ship the model.</h2>
+    <div class="cols">
+      <div>
+        <p class="how">Slide the deploy bar to catch falling data and ship the model. Dodge the bugs. Catch 15 data blocks before you lose three lives.</p>
+        <div class="hud"><span>Data <b id="g-score">0</b>/15</span><span>Lives <b id="g-lives">3</b></span><span>Best <b id="g-best">0</b></span></div>
+        <button class="btn pri" id="g-start" type="button">Start game</button>
+        <div class="legend"><span><i style="background:var(--yellow)"></i>Data</span><span><i style="background:var(--pink)"></i>Bug</span><span>Move: mouse, touch or arrow keys</span></div>
+      </div>
+      <div class="screen"><canvas id="game" width="640" height="360" tabindex="0" aria-label="Ship the model game. Use the arrow keys or drag to move the deploy bar."></canvas></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quotes{background:var(--yellow);border-block:var(--bw) solid var(--ink)}
+.quotes .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:48px;height:48px;border:var(--bw) solid var(--ink);border-radius:12px;background:#fff;font:800 1.3rem var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.nav2 button:hover{background:var(--pink);color:#fff}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 6px 18px;margin:0 -6px;scrollbar-width:thin}
+.q{flex:0 0 min(440px,86%);scroll-snap-align:start;margin:0;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.q blockquote{margin:0;font:800 clamp(1.4rem,2.6vw,1.9rem)/1.15 var(--display);letter-spacing:-.015em}
+.q blockquote::before{content:"\201C";display:block;font-size:4rem;line-height:.6;color:var(--pink);margin-bottom:10px}
+.q figcaption{display:flex;flex-direction:column;font-size:.95rem}
+.q figcaption span{color:#4A4780}
+.q1{background:var(--mint)}.q2{background:var(--pink);color:#fff}.q2 figcaption span{color:#FFE3EE}.q2 blockquote::before{color:var(--yellow)}.q3{background:var(--blue);color:#fff}.q3 figcaption span{color:#DCE0FF}.q3 blockquote::before{color:var(--yellow)}
+</style>
+<section class="quotes" id="quotes">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">Words I work by</p><h2>Four lines I keep close.</h2></div>
+      <div class="nav2"><button id="qprev" type="button" aria-label="Previous quote">←</button><button id="qnext" type="button" aria-label="Next quote">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Quotes">
+<figure class="q q0"><blockquote>All models are wrong, but some are useful.</blockquote><figcaption><b>George Box</b><span>Statistician</span></figcaption></figure>
+<figure class="q q1"><blockquote>Make it work, make it right, make it fast.</blockquote><figcaption><b>Kent Beck</b><span>Software engineer</span></figcaption></figure>
+<figure class="q q2"><blockquote>AI is the new electricity.</blockquote><figcaption><b>Andrew Ng</b><span>AI researcher and educator</span></figcaption></figure>
+<figure class="q q3"><blockquote>The best way to predict the future is to invent it.</blockquote><figcaption><b>Alan Kay</b><span>Computer scientist</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:#fff;padding:90px 0 70px}
+.contact h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:12em}
+.contact h2 em{font-style:normal;color:var(--yellow)}
+.contact p.lede{margin-top:18px;max-width:34em;color:#C9C6F2}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.mail code{font:500 1.05rem var(--mono);background:#221F55;border:var(--bw) solid #4A4780;border-radius:12px;padding:12px 16px;word-break:break-all}
+.contact .btn{box-shadow:4px 4px 0 var(--pink)}
+.contact .btn:hover{box-shadow:6px 6px 0 var(--pink)}
+.links2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.foot{margin-top:56px;padding-top:22px;border-top:2px solid #34306A;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:500 .8rem var(--mono);color:#8D89C9}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--mint)">Open to AI and ML roles</p>
+    <h2>Have an AI problem? <em>Let's talk.</em></h2>
+    <p class="lede">I'm open to AI engineer and ML roles, and to projects around agentic AI, healthcare and agriculture AI, and LLM apps. Email is the fastest way to reach me.</p>
+    <div class="mail">
+      <code id="mail">pragyankumar2004@gmail.com</code>
+      <button class="btn pri" id="copy" type="button">Copy email</button>
+      <a class="btn" href="mailto:pragyankumar2004@gmail.com">Write an email</a>
+    </div>
+    <div class="links2">
+      <a class="btn blu" href="https://github.com/Pragyan2004" target="_blank" rel="noopener">GitHub profile</a>
+      <a class="btn" href="https://github.com/Pragyan2004?tab=repositories" target="_blank" rel="noopener">All repositories</a>
+    </div>
+    <div class="foot"><span>© 2026 Pragyan Kumar</span><span>Last updated December 2026</span></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  // project filters
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  document.querySelectorAll('.f').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.f').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var f=b.getAttribute('data-f');
+      cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f)});
+    });
+  });
+  // quotes carousel
+  var track=document.getElementById('track');
+  function step(d){var q=track.querySelector('.q');track.scrollBy({left:d*(q.offsetWidth+22),behavior:'smooth'})}
+  document.getElementById('qprev').addEventListener('click',function(){step(-1)});
+  document.getElementById('qnext').addEventListener('click',function(){step(1)});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+  // copy email
+  var cp=document.getElementById('copy');
+  cp.addEventListener('click',function(){
+    var t=document.getElementById('mail').textContent;
+    try{navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied'},function(){cp.textContent='Select the text above'})}
+    catch(e){cp.textContent='Select the text above'}
+    setTimeout(function(){cp.textContent='Copy email'},2200);
+  });
+
+  // live GitHub pushes when hosted (blocked in sandboxed previews, then the snapshot stays)
+  try{
+    fetch('https://api.github.com/users/Pragyan2004/events/public').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(ev){
+      var pushes=ev.filter(function(e){return e.type==='PushEvent'}).slice(0,6);
+      if(!pushes.length)return;
+      var feed=document.getElementById('feed');
+      feed.innerHTML=pushes.map(function(e){
+        var d=new Date(e.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+        var n=(e.payload.size||(e.payload.commits&&e.payload.commits.length)||1),name=e.repo.name.split('/')[1];
+        return '<li><time>'+d+'</time><div><b>'+name.replace(/</g,'')+'</b><span>'+n+' commit'+(n>1?'s':'')+' pushed</span></div><a href="https://github.com/'+e.repo.name+'" target="_blank" rel="noopener">Open</a></li>';
+      }).join('');
+      document.getElementById('feedsrc').textContent='Live from the GitHub public events API.';
+    }).catch(function(){});
+  }catch(e){}
+
+  // game: Ship the model
+  var cv=document.getElementById('game'),cx=cv.getContext('2d'),W=640,H=360;
+  var elS=document.getElementById('g-score'),elL=document.getElementById('g-lives'),elB=document.getElementById('g-best'),btn=document.getElementById('g-start');
+  var best=0;try{best=parseInt(localStorage.getItem('pk_best')||'0',10)||0}catch(e){}
+  elB.textContent=best;
+  var st='idle',score=0,lives=3,px=W/2,pw=96,items=[],spawn=0,last=0,keys={},msg='';
+  var C={ink:'#15123B',grid:'#2A2660',yellow:'#FFD23F',pink:'#FF3D81',mint:'#19D3A2',blue:'#3345FF'};
+  function reset(){score=0;lives=3;items=[];spawn=0;px=W/2;elS.textContent=0;elL.textContent=3}
+  function start(){reset();st='play';msg='';btn.textContent='Restart';last=0;cv.focus({preventScroll:true})}
+  btn.addEventListener('click',start);
+  function setX(clientX){var r=cv.getBoundingClientRect();px=Math.max(pw/2,Math.min(W-pw/2,(clientX-r.left)/r.width*W))}
+  cv.addEventListener('pointermove',function(e){if(st==='play')setX(e.clientX)});
+  cv.addEventListener('pointerdown',function(e){if(st!=='play')start();else setX(e.clientX)});
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){keys[e.key]=1;if(st==='play'&&(document.activeElement===cv||document.activeElement===btn))e.preventDefault()}
+    if((e.key==='Enter'||e.key===' ')&&document.activeElement===cv&&st!=='play'){start();e.preventDefault()}
+  });
+  window.addEventListener('keyup',function(e){delete keys[e.key]});
+  function end(won){st=won?'won':'lost';msg=won?'Deployed! Model shipped.':'Build failed. Too many bugs.';
+    if(score>best){best=score;elB.textContent=best;try{localStorage.setItem('pk_best',String(best))}catch(e){}}btn.textContent='Play again'}
+  function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+  function draw(){
+    cx.fillStyle=C.ink;cx.fillRect(0,0,W,H);
+    cx.strokeStyle=C.grid;cx.lineWidth=1;
+    for(var x=0;x<=W;x+=40){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}
+    for(var y=0;y<=H;y+=40){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+    items.forEach(function(it){
+      cx.fillStyle=it.bug?C.pink:C.yellow;rr(it.x-18,it.y-18,36,36,8);cx.fill();
+      cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();
+      cx.fillStyle=it.bug?'#fff':C.ink;cx.font='700 18px JetBrains Mono, monospace';cx.textAlign='center';cx.textBaseline='middle';
+      cx.fillText(it.bug?'!':'D',it.x,it.y+1);
+    });
+    cx.fillStyle=C.mint;rr(px-pw/2,H-34,pw,16,8);cx.fill();cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();
+    cx.fillStyle='#fff';cx.font='500 11px JetBrains Mono, monospace';cx.textAlign='center';cx.fillText('deploy',px,H-26);
+    if(st!=='play'){
+      cx.fillStyle='rgba(21,18,59,.82)';cx.fillRect(0,0,W,H);
+      cx.fillStyle='#fff';cx.textAlign='center';cx.font='800 38px Bricolage Grotesque, Arial Black, sans-serif';
+      cx.fillText(st==='idle'?'Ship the model':(st==='won'?'Model shipped':'Build failed'),W/2,H/2-26);
+      cx.font='500 15px Figtree, sans-serif';cx.fillStyle='#C9C6F2';
+      cx.fillText(st==='idle'?'Catch the data, dodge the bugs':(msg),W/2,H/2+14);
+      cx.fillStyle=C.yellow;cx.font='700 15px Figtree, sans-serif';
+      cx.fillText(st==='idle'?'Click here or press Start':'Click here or press Enter to play again',W/2,H/2+52);
+    }
+  }
+  function frame(ts){
+    if(!last)last=ts;var dt=Math.min((ts-last)/1000,.05);last=ts;
+    if(st==='play'){
+      if(keys.ArrowLeft)px-=380*dt;if(keys.ArrowRight)px+=380*dt;px=Math.max(pw/2,Math.min(W-pw/2,px));
+      spawn-=dt;if(spawn<=0){items.push({x:30+Math.random()*(W-60),y:-20,bug:Math.random()<.32,v:110+score*7+Math.random()*50});spawn=Math.max(.38,.85-score*.025)}
+      for(var i=items.length-1;i>=0;i--){var it=items[i];it.y+=it.v*dt;
+        if(it.y>H-52&&it.y<H-14&&Math.abs(it.x-px)<pw/2+14){
+          items.splice(i,1);
+          if(it.bug){lives--;elL.textContent=lives;if(lives<=0){end(false)}}
+          else{score++;elS.textContent=score;if(score>=15){end(true)}}
+        }else if(it.y>H+30){items.splice(i,1)}
+      }
+    }
+    draw();requestAnimationFrame(frame);
+  }
+  draw();requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){last=0});
+
+  // count-up for stats, final values already in the HTML
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return; io.unobserve(en.target);
+      var el=en.target,to=parseFloat(el.getAttribute('data-to')),dec=parseInt(el.getAttribute('data-dec')||'0',10),t0=null;
+      function tick(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(tick)}
+      requestAnimationFrame(tick);
+    })},{threshold:.6});
+    document.querySelectorAll('.num').forEach(function(n){io.observe(n)});
+  }
+})();
+</script>
+</body>
+</html>
